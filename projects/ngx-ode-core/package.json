@@ -1,6 +1,6 @@
 {
   "name": "ngx-ode-core",
-  "version": "4.9.0-dev.1",
+  "version": "4.9.0-develop-enabling.0",
   "dependencies": {
     "tslib": "^2.0.0"
   },
