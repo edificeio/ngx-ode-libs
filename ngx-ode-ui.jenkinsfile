@@ -32,6 +32,7 @@ pipeline {
         }
       }
     }
+    // TODO(ENABLING-1454): make Nexus blocking once consumers read @edifice.io/ngx-ui from it
     stage('Publish Nexus') {
       steps {
         // Transition: a Nexus failure marks the build unstable without undoing npmjs
