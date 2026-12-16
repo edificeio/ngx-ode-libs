@@ -7,6 +7,7 @@ if [ "$#" -gt 3 ]; then
   echo "Example: $0 build ngx-ode-core"
   echo "Example: $0 buildAndCopy ngx-ode-core ../entcore/admin/src/main/ts/node_modules"
   echo "Example: $0 publish ngx-ode-core"
+  echo "Example: $0 publishNexusNpm ngx-ode-core"
   exit 1
 fi
 
@@ -54,6 +55,14 @@ publish () {
   docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "cd dist/$LIB && npm publish --tag $LOCAL_BRANCH"
 }
 
+publishNexusNpm () {
+  LOCAL_BRANCH=`echo $GIT_BRANCH | sed -e "s|origin/||g"`
+  # dist/$LIB is rebuilt on every build: rename it in place, no restore needed. The
+  # npmjs backup is removed before publishing, as dist/$LIB has no "files" whitelist
+  docker compose run --rm -u "$USER_UID:$GROUP_GID" node sh -c "cd dist/$LIB && node ../../nexus-rename.js && rm -f package.json.npmjs" || return 1
+  docker compose run --rm -u "$USER_UID:$GROUP_GID" -e NPM_TOKEN node sh -c "cd dist/$LIB && npm publish --ignore-scripts --tag $LOCAL_BRANCH"
+}
+
 case $ACTION in
   clean)
     clean
@@ -69,6 +78,9 @@ case $ACTION in
     ;;
   publish)
     publish
+    ;;
+  publishNexusNpm)
+    publishNexusNpm
     ;;
   *)
     echo "Invalid argument : $ACTION"
