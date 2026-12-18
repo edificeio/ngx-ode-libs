@@ -9,11 +9,7 @@
 
 Angular mono-repository for Edifice Angular libraries.
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.20.
-
-## Development server
-
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.3.20 and has since been migrated to Angular 14 (`@angular/core` and `@angular/cli` 14.1.1).
 
 ## Code scaffolding
 
@@ -21,15 +17,11 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Production is the default configuration of the libraries (`ng build <lib_name>`, or `npm run build-ngx-ode-core|build-ngx-ode-sijil|build-ngx-ode-ui`).
 
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
 
 ## Further help
 
@@ -37,7 +29,7 @@ To get more help on the Angular CLI use `ng help` or go check out the [Angular C
 
 ## Deploying
 
-ng serve is not working for the lib. To build and deploy your modifications to your final app, please execute the following commands from ngx-ode-libs folder:
+There is no application to serve (`angular.json` only declares libraries), so `ng serve` does not work. To build and deploy your modifications to your final app, please execute the following commands from ngx-ode-libs folder:
 - ng build <lib_name>
 - cp -r dist/<lib_name> <app_node_modules_path>/<lib_name>
 

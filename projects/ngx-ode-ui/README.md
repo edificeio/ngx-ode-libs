@@ -2,7 +2,7 @@
 
 This library provides useful UI components for an angular application.
 
-This library was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.2.14.
+This library was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.2.14 and now builds with Angular 14.1.1.
 
 ## Code scaffolding
 

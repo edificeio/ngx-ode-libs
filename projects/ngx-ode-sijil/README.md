@@ -1,8 +1,8 @@
 # NgxOdeSijil
 
-Sijil Library (https://www.npmjs.com/package/sijil) migrated to Angular 8 and integrated to ngx-ode-libs.
+Sijil Library (https://www.npmjs.com/package/sijil) migrated to Angular (now 14) and integrated to ngx-ode-libs.
 
-This library was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.2.14.
+This library was generated with [Angular CLI](https://github.com/angular/angular-cli) version 8.2.14 and now builds with Angular 14.1.1.
 
 ## Code scaffolding
 
